@@ -64,12 +64,28 @@ The contract is compiled, deployed, initialized, and operational on Stellar Test
 | **Contract ID** | `CDXVD3AA43SE2D52ZBJSH3RDKAPOYG6OCDAZGSQD6M5TCBQIG3HTLY6J` | [Explore Contract on StellarExpert](https://stellar.expert/explorer/testnet/contract/CDXVD3AA43SE2D52ZBJSH3RDKAPOYG6OCDAZGSQD6M5TCBQIG3HTLY6J) |
 | **Network** | Stellar Testnet (`Test SDF Network ; September 2015`) | [Network RPC Status](https://soroban-testnet.stellar.org) |
 | **Protocol Admin** | `GBWFZHBYEKF5MR2MHW7JAZX6ZRI2PKKBL6IALEMJSBMU4JMDSIB34KP5` | [Explore Admin on StellarExpert](https://stellar.expert/explorer/testnet/account/GBWFZHBYEKF5MR2MHW7JAZX6ZRI2PKKBL6IALEMJSBMU4JMDSIB34KP5) |
-| **WASM Hash** | `3cf260524d911a16c0012bf650f5d1453793ddf4362710d602e869956e5147fb` | [Verified Bytecode on StellarExpert](https://stellar.expert/explorer/testnet/contract/CDXVD3AA43SE2D52ZBJSH3RDKAPOYG6OCDAZGSQD6M5TCBQIG3HTLY6J) |
-| **Contract Version** | `1.0.0` | SemVer metadata verified on-chain |
+| **WASM Hash** | `3cf260524d911a16c0012bf650f5d1453793ddf4362710d602e869956e5147fb` | Not yet source-verified (see [Verifiable builds](#verifiable-builds)) |
+| **Contract Version** | `1.0.0` | Returned by `get_contract_version` |
 | **Circuit Breaker** | `Active (Unpaused)` | Emergency circuit breaker operational |
 | **Deployment Tx** | `25bf399a52be5f942e9f62c965f0e8d6a0800db0673f79d779bc79f3b4378988` | [Deployment Transaction](https://stellar.expert/explorer/testnet/tx/25bf399a52be5f942e9f62c965f0e8d6a0800db0673f79d779bc79f3b4378988) |
 | **Initialization Tx** | `cf2cfe25015e36bd7740f4fc9d13947d2425bbd83be23c88b574e7b8eae1b6ee` | [Initialization Transaction](https://stellar.expert/explorer/testnet/tx/cf2cfe25015e36bd7740f4fc9d13947d2425bbd83be23c88b574e7b8eae1b6ee) |
 | **Stellar Lab** | Inspect live contract interface | [Inspect in Stellar Lab](https://lab.stellar.org/r/testnet/contract/CDXVD3AA43SE2D52ZBJSH3RDKAPOYG6OCDAZGSQD6M5TCBQIG3HTLY6J) |
+
+---
+
+## Verifiable builds
+
+The current testnet instance was deployed from a local build, so StellarExpert shows it as **unverified**. Tagged releases are now built by [`.github/workflows/release.yml`](.github/workflows/release.yml), which uses the [StellarExpert soroban-build-workflow](https://github.com/stellar-expert/soroban-build-workflow) to publish the `.wasm` with a build attestation.
+
+To deploy a verifiable build:
+
+```bash
+git tag v1.0.1 && git push origin v1.0.1          # CI builds and publishes the release
+gh release download v1.0.1 -p "*.wasm" -D dist    # fetch the attested artifact
+WASM_PATH=$(ls dist/*.wasm) ./scripts/deploy_testnet.sh
+```
+
+Build locally with `stellar contract build` (outputs `target/wasm32v1-none/release/strataflow_contracts.wasm`).
 
 ---
 

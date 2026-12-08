@@ -9,7 +9,7 @@ build:
 	cargo build
 
 build-wasm:
-	cargo rustc --target wasm32-unknown-unknown --release --crate-type cdylib
+	stellar contract build
 
 optimize: build-wasm
 	@echo "Optimization step: install stellar-cli to run stellar contract optimize"

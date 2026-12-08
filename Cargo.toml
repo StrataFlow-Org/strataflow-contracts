@@ -11,7 +11,7 @@ keywords = ["stellar", "soroban", "escrow", "smart-contracts", "defi"]
 categories = ["cryptography::cryptocurrencies"]
 
 [lib]
-crate-type = ["rlib"]
+crate-type = ["cdylib", "rlib"]
 
 [dependencies]
 soroban-sdk = "21.7.0"
