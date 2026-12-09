@@ -12,9 +12,12 @@ ADMIN_IDENTITY="${ADMIN_IDENTITY:-default}"
 echo "=========================================="
 echo "Building StrataFlow Soroban Contract Wasm"
 echo "=========================================="
-cargo rustc --target wasm32-unknown-unknown --release --crate-type cdylib
+# Set WASM_PATH to deploy a downloaded release artifact (verifiable on StellarExpert)
+if [ -z "${WASM_PATH:-}" ]; then
+    stellar contract build
+    WASM_PATH="target/wasm32v1-none/release/strataflow_contracts.wasm"
+fi
 
-WASM_PATH="target/wasm32-unknown-unknown/release/strataflow_contracts.wasm"
 
 if [ ! -f "$WASM_PATH" ]; then
     echo "Error: Wasm binary not found at $WASM_PATH"
@@ -22,7 +25,7 @@ if [ ! -f "$WASM_PATH" ]; then
 fi
 
 echo "Installing contract code onto Stellar $NETWORK..."
-WASM_HASH=$(stellar contract install \
+WASM_HASH=$(stellar contract upload \
     --wasm "$WASM_PATH" \
     --source "$ADMIN_IDENTITY" \
     --network "$NETWORK")

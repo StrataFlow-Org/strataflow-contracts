@@ -17,7 +17,7 @@ jobs:
       - name: Install Rust toolchain
         uses: dtolnay/rust-toolchain@stable
         with:
-          targets: wasm32-unknown-unknown
+          targets: wasm32v1-none
           components: clippy, rustfmt
 
       - name: Rust Cache
@@ -33,4 +33,4 @@ jobs:
         run: cargo test
 
       - name: Build WebAssembly contract
-        run: cargo rustc --target wasm32-unknown-unknown --release --crate-type cdylib
+        run: cargo build --target wasm32v1-none --release
