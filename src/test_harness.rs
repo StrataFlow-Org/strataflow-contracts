@@ -1,4 +1,3 @@
-#![cfg(test)]
 use crate::contract::{StrataFlowContract, StrataFlowContractClient};
 use soroban_sdk::{testutils::Address as _, Address, Env};
 
