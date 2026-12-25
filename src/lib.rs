@@ -7,6 +7,8 @@ pub mod storage;
 pub mod types;
 
 #[cfg(test)]
+mod proptest_invariants;
+#[cfg(test)]
 mod test;
 
 pub use contract::{StrataFlowContract, StrataFlowContractClient};
